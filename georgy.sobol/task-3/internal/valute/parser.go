@@ -2,6 +2,7 @@ package valute
 
 import (
 	"encoding/xml"
+	"errors"
 	"fmt"
 	"os"
 
@@ -12,14 +13,16 @@ type ValuteCosts struct {
 	Valutes []Valute `xml:"Valute"`
 }
 
-func LoadXML(path string) (*ValuteCosts, error) {
+func LoadXML(path string) (result *ValuteCosts, err error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open XML file: %w", err)
 	}
 
 	defer func() {
-		_ = file.Close()
+		if errClose := file.Close(); errClose != nil {
+			err = errors.Join(err, fmt.Errorf("failed to close XML file: %w", errClose))
+		}
 	}()
 
 	decoder := xml.NewDecoder(file)
@@ -31,5 +34,5 @@ func LoadXML(path string) (*ValuteCosts, error) {
 		return nil, fmt.Errorf("failed to decode XML file: %w", err)
 	}
 
-	return &costs, nil
+	return &costs, err
 }
