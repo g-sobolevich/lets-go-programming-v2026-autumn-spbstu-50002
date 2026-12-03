@@ -7,9 +7,9 @@ import (
 )
 
 type Valute struct {
-	NumCode  int    `json:"num_code"`
-	CharCode string `json:"char_code"`
-	Value    Rate   `json:"value"`
+	NumCode  int    `xml:"NumCode" json:"NumCode"`
+	CharCode string `xml:"CharCode" json:"CharCode"`
+	Value    Rate   `xml:"Value" json:"Value"`
 }
 
 type Rate float64
@@ -25,14 +25,4 @@ func (r *Rate) UnmarshalText(text []byte) error {
 	*r = Rate(value)
 
 	return nil
-}
-
-func ConvertValutes(source []ValuteXML) []Valute {
-	valutes := make([]Valute, 0, len(source))
-
-	for _, current := range source {
-		valutes = append(valutes, Valute(current))
-	}
-
-	return valutes
 }

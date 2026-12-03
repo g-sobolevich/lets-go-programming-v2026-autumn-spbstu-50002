@@ -26,11 +26,9 @@ func main() {
 		panic(err)
 	}
 
-	valutes := valute.ConvertValutes(costs.Valutes)
+	valute.SortInDecreasingOrder(costs.Valutes)
 
-	valute.SortInDecreasingOrder(valutes)
-
-	if err := valute.ValutesToJSON(cfg.OutputFile, valutes); err != nil {
+	if err := valute.ValutesToJSON(cfg.OutputFile, costs.Valutes); err != nil {
 		panic(err)
 	}
 }

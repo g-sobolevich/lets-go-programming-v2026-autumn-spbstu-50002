@@ -8,17 +8,11 @@ import (
 	"golang.org/x/net/html/charset"
 )
 
-type ValuteXML struct {
-	NumCode  int    `xml:"NumCode"`
-	CharCode string `xml:"CharCode"`
-	Value    Rate   `xml:"Value"`
+type ValuteCosts struct {
+	Valutes []Valute `xml:"Valute"`
 }
 
-type ValuteCostsXML struct {
-	Valutes []ValuteXML `xml:"Valute"`
-}
-
-func LoadXML(path string) (*ValuteCostsXML, error) {
+func LoadXML(path string) (*ValuteCosts, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, fmt.Errorf("failed to open XML file: %w", err)
@@ -31,7 +25,7 @@ func LoadXML(path string) (*ValuteCostsXML, error) {
 	decoder := xml.NewDecoder(file)
 	decoder.CharsetReader = charset.NewReaderLabel
 
-	var costs ValuteCostsXML
+	var costs ValuteCosts
 
 	if err := decoder.Decode(&costs); err != nil {
 		return nil, fmt.Errorf("failed to decode XML file: %w", err)
