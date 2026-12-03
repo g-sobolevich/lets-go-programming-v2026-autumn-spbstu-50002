@@ -7,9 +7,9 @@ import (
 )
 
 type Valute struct {
-	NumCode  int    `json:"NumCode"  xml:"NumCode"`
-	CharCode string `json:"CharCode" xml:"CharCode"`
-	Value    Rate   `json:"Value"    xml:"Value"`
+	NumCode  int    `json:"num_code"  xml:"NumCode"`
+	CharCode string `json:"char_code" xml:"CharCode"`
+	Value    Rate   `json:"value"     xml:"Value"`
 }
 
 type Rate float64
