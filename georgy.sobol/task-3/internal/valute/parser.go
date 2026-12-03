@@ -9,7 +9,7 @@ import (
 )
 
 type ValuteCosts struct {
-	Valutes []Valute `json:"Value" xml:"Valute"`
+	Valutes []Valute `xml:"Valute"`
 }
 
 func LoadXML(path string) (*ValuteCosts, error) {
