@@ -7,8 +7,8 @@ import (
 )
 
 type Valute struct {
-	NumCode  int    `json:"NumCode"    xml:"NumCode"`
-	CharCode string `json:"CharCode"    xml:"CharCode"`
+	NumCode  int    `json:"NumCode"  xml:"NumCode"`
+	CharCode string `json:"CharCode" xml:"CharCode"`
 	Value    Rate   `json:"Value"    xml:"Value"`
 }
 
