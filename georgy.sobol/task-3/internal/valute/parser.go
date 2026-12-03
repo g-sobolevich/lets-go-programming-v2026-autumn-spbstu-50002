@@ -31,5 +31,5 @@ func LoadXML(path string) (*ValuteCosts, error) {
 		return nil, fmt.Errorf("failed to decode XML file: %w", err)
 	}
 
-	return &costs, err
+	return &costs, nil
 }
