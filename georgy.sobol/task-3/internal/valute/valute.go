@@ -7,28 +7,35 @@ import (
 )
 
 type Valute struct {
-	NumCode  int     `json:"num_code"`
-	CharCode string  `json:"char_code"`
-	Value    float64 `json:"value"`
+	NumCode  int    `json:"num_code"`
+	CharCode string `json:"char_code"`
+	Value    Rate   `json:"value"`
 }
 
-func ConvertValutes(source []ValuteXML) ([]Valute, error) {
+type Rate float64
+
+func (r *Rate) UnmarshalText(text []byte) error {
+	valueStr := strings.ReplaceAll(strings.TrimSpace(string(text)), ",", ".")
+
+	value, err := strconv.ParseFloat(valueStr, 64)
+	if err != nil {
+		return fmt.Errorf("failed to parse value: %w", err)
+	}
+
+	*r = Rate(value)
+	return nil
+}
+
+func ConvertValutes(source []ValuteXML) []Valute {
 	valutes := make([]Valute, 0, len(source))
 
 	for _, current := range source {
-		valueStr := strings.ReplaceAll(current.Value, ",", ".")
-
-		valueFloat, err := strconv.ParseFloat(valueStr, 64)
-		if err != nil {
-			return nil, fmt.Errorf("failed to parse value: %w", err)
-		}
-
 		valutes = append(valutes, Valute{
 			NumCode:  current.NumCode,
 			CharCode: current.CharCode,
-			Value:    valueFloat,
+			Value:    current.Value,
 		})
 	}
 
-	return valutes, nil
+	return valutes
 }

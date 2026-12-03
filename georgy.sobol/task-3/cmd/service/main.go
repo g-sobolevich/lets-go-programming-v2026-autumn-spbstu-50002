@@ -26,10 +26,7 @@ func main() {
 		panic(err)
 	}
 
-	valutes, err := valute.ConvertValutes(costs.Valutes)
-	if err != nil {
-		panic(err)
-	}
+	valutes := valute.ConvertValutes(costs.Valutes)
 
 	valute.SortInDecreasingOrder(valutes)
 

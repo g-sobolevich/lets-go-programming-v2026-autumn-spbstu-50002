@@ -11,7 +11,7 @@ import (
 type ValuteXML struct {
 	NumCode  int    `xml:"NumCode"`
 	CharCode string `xml:"CharCode"`
-	Value    string `xml:"Value"`
+	Value    Rate   `xml:"Value"`
 }
 
 type ValuteCostsXML struct {
