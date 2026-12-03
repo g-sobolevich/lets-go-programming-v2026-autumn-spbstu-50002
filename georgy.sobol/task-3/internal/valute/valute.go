@@ -31,11 +31,7 @@ func ConvertValutes(source []ValuteXML) []Valute {
 	valutes := make([]Valute, 0, len(source))
 
 	for _, current := range source {
-		valutes = append(valutes, Valute{
-			NumCode:  current.NumCode,
-			CharCode: current.CharCode,
-			Value:    current.Value,
-		})
+		valutes = append(valutes, Valute(current))
 	}
 
 	return valutes
