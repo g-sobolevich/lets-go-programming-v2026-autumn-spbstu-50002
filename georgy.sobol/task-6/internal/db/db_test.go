@@ -45,12 +45,15 @@ func (tdb *testDB) verify(t *testing.T, got []string, err error, tc testCase) {
 
 	if tc.wantErr {
 		require.Error(t, err)
+
 		if tc.errIs != nil {
 			require.ErrorIs(t, err, tc.errIs)
 		}
+
 		if tc.errContains != "" {
 			require.ErrorContains(t, err, tc.errContains)
 		}
+
 		return
 	}
 
@@ -95,6 +98,8 @@ func TestNew(t *testing.T) {
 }
 
 func TestGetNames(t *testing.T) {
+	t.Parallel()
+
 	const query = "SELECT name FROM users"
 
 	tests := []testCase{
@@ -158,6 +163,8 @@ func TestGetNames(t *testing.T) {
 }
 
 func TestGetUniqueNames(t *testing.T) {
+	t.Parallel()
+
 	const query = "SELECT DISTINCT name FROM users"
 
 	tests := []testCase{

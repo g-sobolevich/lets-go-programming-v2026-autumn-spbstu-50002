@@ -14,6 +14,15 @@ var errInterfacesUnavailable = errors.New("interfaces unavailable")
 
 //go:generate mockery --name WiFiHandle --dir . --output . --outpkg wifi_test --filename WiFiHandle_test.go
 
+func TestNew(t *testing.T) {
+	t.Parallel()
+
+	mockWiFi := NewWiFiHandle(t)
+	service := wifiService.New(mockWiFi)
+
+	require.Equal(t, mockWiFi, service.WiFi)
+}
+
 func TestGetAddresses(t *testing.T) {
 	t.Parallel()
 
