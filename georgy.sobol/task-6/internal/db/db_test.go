@@ -75,6 +75,8 @@ func runNamesTest(t *testing.T, tests []testCase, call func(db.DBService) ([]str
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
 			tdb := newTestDB(t)
 			tt.setup(tdb.mock)
 
